@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o rustlite-fabric-1.21.11-v7.zip -d mod
+      - run: unzip -o rustlite-fabric-1.21.11-v8.zip -d mod
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
