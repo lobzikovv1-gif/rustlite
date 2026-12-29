@@ -1,0 +1,21 @@
+name: jar
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o rustlite-fabric-1.21.11-v7.zip -d mod
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+      - run: gradle build
+        working-directory: mod
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rustlite-mod
+          path: mod/build/libs/*.jar
